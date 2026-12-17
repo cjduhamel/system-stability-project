@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  17 DEC 2026 00:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  17 DEC 2026 00:54
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -738,31 +738,39 @@ Package hyperref Info: Link coloring OFF on input line 32.
 \@outlinefile=\write4
 \openout4 = `report.out'.
 
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 42.
+LaTeX Font Info:    Trying to load font information for OT1+lmtt on input line 36.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/lm/ot1lmtt.fd
+File: ot1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: OT1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 36.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 42.
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 36.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 42.
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 36.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 42.
+(Font)              <10> on input line 36.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 42.
+(Font)              <7> on input line 36.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 42.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 42.
+(Font)              <5> on input line 36.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 36.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 42.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 36.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/mt-msb.cfg
@@ -771,57 +779,56 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 
 [1{/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}
 
-{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
-<figures/open_loop_simulation.png, id=109, 462.528pt x 346.896pt>
-File: figures/open_loop_simulation.png Graphic file (type png)
-<use figures/open_loop_simulation.png>
-Package pdftex.def Info: figures/open_loop_simulation.png  used on input line 147.
-(pdftex.def)             Requested size: 375.80544pt x 281.86818pt.
-
+{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-rmtt.enc}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
 
 [2{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}]
-<figures/pd_single_axis_plant_simulation.png, id=121, 462.528pt x 346.896pt>
+<figures/open_loop_simulation.png, id=121, 462.528pt x 346.896pt>
+File: figures/open_loop_simulation.png Graphic file (type png)
+<use figures/open_loop_simulation.png>
+Package pdftex.def Info: figures/open_loop_simulation.png  used on input line 149.
+(pdftex.def)             Requested size: 375.80544pt x 281.86818pt.
+<figures/pd_single_axis_plant_simulation.png, id=123, 462.528pt x 346.896pt>
 File: figures/pd_single_axis_plant_simulation.png Graphic file (type png)
 <use figures/pd_single_axis_plant_simulation.png>
-Package pdftex.def Info: figures/pd_single_axis_plant_simulation.png  used on input line 158.
+Package pdftex.def Info: figures/pd_single_axis_plant_simulation.png  used on input line 160.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/pd_phase_portrait.png, id=122, 462.528pt x 346.896pt>
+<figures/pd_phase_portrait.png, id=124, 462.528pt x 346.896pt>
 File: figures/pd_phase_portrait.png Graphic file (type png)
 <use figures/pd_phase_portrait.png>
-Package pdftex.def Info: figures/pd_phase_portrait.png  used on input line 164.
+Package pdftex.def Info: figures/pd_phase_portrait.png  used on input line 166.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/pd_control_input.png, id=123, 462.528pt x 346.896pt>
+<figures/pd_control_input.png, id=125, 462.528pt x 346.896pt>
 File: figures/pd_control_input.png Graphic file (type png)
 <use figures/pd_control_input.png>
-Package pdftex.def Info: figures/pd_control_input.png  used on input line 171.
+Package pdftex.def Info: figures/pd_control_input.png  used on input line 173.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/pd_disturbance_input.png, id=124, 462.528pt x 346.896pt>
+<figures/pd_disturbance_input.png, id=126, 462.528pt x 346.896pt>
 File: figures/pd_disturbance_input.png Graphic file (type png)
 <use figures/pd_disturbance_input.png>
-Package pdftex.def Info: figures/pd_disturbance_input.png  used on input line 177.
+Package pdftex.def Info: figures/pd_disturbance_input.png  used on input line 179.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
 
 
 [3 <./figures/open_loop_simulation.png>]
-<figures/single_axis_plant_simulation.png, id=133, 462.528pt x 346.896pt>
+<figures/single_axis_plant_simulation.png, id=135, 462.528pt x 346.896pt>
 File: figures/single_axis_plant_simulation.png Graphic file (type png)
 <use figures/single_axis_plant_simulation.png>
-Package pdftex.def Info: figures/single_axis_plant_simulation.png  used on input line 190.
+Package pdftex.def Info: figures/single_axis_plant_simulation.png  used on input line 192.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/phase_portrait.png, id=134, 462.528pt x 346.896pt>
+<figures/phase_portrait.png, id=136, 462.528pt x 346.896pt>
 File: figures/phase_portrait.png Graphic file (type png)
 <use figures/phase_portrait.png>
-Package pdftex.def Info: figures/phase_portrait.png  used on input line 196.
+Package pdftex.def Info: figures/phase_portrait.png  used on input line 198.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/control_input.png, id=135, 462.528pt x 346.896pt>
+<figures/control_input.png, id=137, 462.528pt x 346.896pt>
 File: figures/control_input.png Graphic file (type png)
 <use figures/control_input.png>
-Package pdftex.def Info: figures/control_input.png  used on input line 203.
+Package pdftex.def Info: figures/control_input.png  used on input line 205.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/disturbance_input.png, id=136, 462.528pt x 346.896pt>
+<figures/disturbance_input.png, id=138, 462.528pt x 346.896pt>
 File: figures/disturbance_input.png Graphic file (type png)
 <use figures/disturbance_input.png>
-Package pdftex.def Info: figures/disturbance_input.png  used on input line 209.
+Package pdftex.def Info: figures/disturbance_input.png  used on input line 211.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
 
 
@@ -834,20 +841,20 @@ Package pdftex.def Info: figures/disturbance_input.png  used on input line 209.
 [7]
 
 [8]
-<figures/stability_ensemble_trajectories.png, id=191, 462.528pt x 346.896pt>
+<figures/stability_ensemble_trajectories.png, id=193, 462.528pt x 346.896pt>
 File: figures/stability_ensemble_trajectories.png Graphic file (type png)
 <use figures/stability_ensemble_trajectories.png>
-Package pdftex.def Info: figures/stability_ensemble_trajectories.png  used on input line 458.
+Package pdftex.def Info: figures/stability_ensemble_trajectories.png  used on input line 460.
 (pdftex.def)             Requested size: 328.82707pt x 246.63135pt.
-<figures/stability_ensemble_phase_portraits.png, id=192, 462.528pt x 346.896pt>
+<figures/stability_ensemble_phase_portraits.png, id=194, 462.528pt x 346.896pt>
 File: figures/stability_ensemble_phase_portraits.png Graphic file (type png)
 <use figures/stability_ensemble_phase_portraits.png>
-Package pdftex.def Info: figures/stability_ensemble_phase_portraits.png  used on input line 465.
+Package pdftex.def Info: figures/stability_ensemble_phase_portraits.png  used on input line 467.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/stability_ensemble_control_inputs.png, id=193, 462.528pt x 346.896pt>
+<figures/stability_ensemble_control_inputs.png, id=195, 462.528pt x 346.896pt>
 File: figures/stability_ensemble_control_inputs.png Graphic file (type png)
 <use figures/stability_ensemble_control_inputs.png>
-Package pdftex.def Info: figures/stability_ensemble_control_inputs.png  used on input line 471.
+Package pdftex.def Info: figures/stability_ensemble_control_inputs.png  used on input line 473.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
 
 
@@ -859,41 +866,41 @@ Package pdftex.def Info: figures/stability_ensemble_control_inputs.png  used on 
 
 [12]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 618.
+(Font)              <9> on input line 620.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 618.
-<figures/real_eigenvalue_ensemble_trajectories.png, id=221, 650.43pt x 433.62pt>
+(Font)              <6> on input line 620.
+<figures/real_eigenvalue_ensemble_trajectories.png, id=223, 650.43pt x 433.62pt>
 File: figures/real_eigenvalue_ensemble_trajectories.png Graphic file (type png)
 <use figures/real_eigenvalue_ensemble_trajectories.png>
-Package pdftex.def Info: figures/real_eigenvalue_ensemble_trajectories.png  used on input line 635.
+Package pdftex.def Info: figures/real_eigenvalue_ensemble_trajectories.png  used on input line 637.
 (pdftex.def)             Requested size: 328.82707pt x 219.22449pt.
-<figures/real_eigenvalue_ensemble_phase_portraits.png, id=222, 650.43pt x 433.62pt>
+<figures/real_eigenvalue_ensemble_phase_portraits.png, id=224, 650.43pt x 433.62pt>
 File: figures/real_eigenvalue_ensemble_phase_portraits.png Graphic file (type png)
 <use figures/real_eigenvalue_ensemble_phase_portraits.png>
-Package pdftex.def Info: figures/real_eigenvalue_ensemble_phase_portraits.png  used on input line 642.
+Package pdftex.def Info: figures/real_eigenvalue_ensemble_phase_portraits.png  used on input line 644.
 (pdftex.def)             Requested size: 225.4804pt x 150.32025pt.
-<figures/real_eigenvalue_ensemble_control_inputs.png, id=223, 650.43pt x 433.62pt>
+<figures/real_eigenvalue_ensemble_control_inputs.png, id=225, 650.43pt x 433.62pt>
 File: figures/real_eigenvalue_ensemble_control_inputs.png Graphic file (type png)
 <use figures/real_eigenvalue_ensemble_control_inputs.png>
-Package pdftex.def Info: figures/real_eigenvalue_ensemble_control_inputs.png  used on input line 648.
+Package pdftex.def Info: figures/real_eigenvalue_ensemble_control_inputs.png  used on input line 650.
 (pdftex.def)             Requested size: 225.4804pt x 150.32025pt.
 
 
 [13]
-<figures/complex_eigenvalue_ensemble_trajectories.png, id=234, 650.43pt x 433.62pt>
+<figures/complex_eigenvalue_ensemble_trajectories.png, id=236, 650.43pt x 433.62pt>
 File: figures/complex_eigenvalue_ensemble_trajectories.png Graphic file (type png)
 <use figures/complex_eigenvalue_ensemble_trajectories.png>
-Package pdftex.def Info: figures/complex_eigenvalue_ensemble_trajectories.png  used on input line 662.
+Package pdftex.def Info: figures/complex_eigenvalue_ensemble_trajectories.png  used on input line 664.
 (pdftex.def)             Requested size: 328.82707pt x 219.22449pt.
-<figures/complex_eigenvalue_ensemble_phase_portraits.png, id=235, 650.43pt x 433.62pt>
+<figures/complex_eigenvalue_ensemble_phase_portraits.png, id=237, 650.43pt x 433.62pt>
 File: figures/complex_eigenvalue_ensemble_phase_portraits.png Graphic file (type png)
 <use figures/complex_eigenvalue_ensemble_phase_portraits.png>
-Package pdftex.def Info: figures/complex_eigenvalue_ensemble_phase_portraits.png  used on input line 669.
+Package pdftex.def Info: figures/complex_eigenvalue_ensemble_phase_portraits.png  used on input line 671.
 (pdftex.def)             Requested size: 225.4804pt x 150.32025pt.
-<figures/complex_eigenvalue_ensemble_control_inputs.png, id=236, 650.43pt x 433.62pt>
+<figures/complex_eigenvalue_ensemble_control_inputs.png, id=238, 650.43pt x 433.62pt>
 File: figures/complex_eigenvalue_ensemble_control_inputs.png Graphic file (type png)
 <use figures/complex_eigenvalue_ensemble_control_inputs.png>
-Package pdftex.def Info: figures/complex_eigenvalue_ensemble_control_inputs.png  used on input line 675.
+Package pdftex.def Info: figures/complex_eigenvalue_ensemble_control_inputs.png  used on input line 677.
 (pdftex.def)             Requested size: 225.4804pt x 150.32025pt.
 
 
@@ -901,7 +908,7 @@ Package pdftex.def Info: figures/complex_eigenvalue_ensemble_control_inputs.png 
 
 [15 <./figures/complex_eigenvalue_ensemble_trajectories.png> <./figures/complex_eigenvalue_ensemble_phase_portraits.png> <./figures/complex_eigenvalue_ensemble_control_inputs.png>] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
-runsystem(latexminted cleantemp  --timestamp 20261217002828 E98D2F001DA5678B39482EFBDF5770DC)...executed safely (allowed).
+runsystem(latexminted cleantemp  --timestamp 20261217005414 E98D2F001DA5678B39482EFBDF5770DC)...executed safely (allowed).
 
 (build/report.aux)
  ***********
@@ -912,18 +919,18 @@ Package rerunfilecheck Info: File `report.out' has not changed.
 (rerunfilecheck)             Checksum: 250E4DC7C75DBDC01A2E6AE8FBB2505C;5202.
  ) 
 Here is how much of TeX's memory you used:
- 21258 strings out of 473190
- 399112 string characters out of 5715801
+ 21307 strings out of 473190
+ 399938 string characters out of 5715801
  956872 words of memory out of 5000000
- 43999 multiletter control sequences out of 15000+600000
- 620532 words of font info for 146 fonts, out of 8000000 for 9000
+ 44043 multiletter control sequences out of 15000+600000
+ 620843 words of font info for 147 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  85i,19n,93p,1174b,634s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr17.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy9.pfb>
-Output written on build/report.pdf (15 pages, 1348124 bytes).
+</usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr17.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
+Output written on build/report.pdf (15 pages, 1373369 bytes).
 PDF statistics:
- 357 PDF objects out of 1000 (max. 8388607)
- 263 compressed objects within 3 object streams
+ 364 PDF objects out of 1000 (max. 8388607)
+ 268 compressed objects within 3 object streams
  62 named destinations out of 1000 (max. 500000)
- 35075 words of extra memory for PDF output out of 35830 (max. 10000000)
+ 35587 words of extra memory for PDF output out of 35830 (max. 10000000)
 
