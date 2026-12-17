@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  16 DEC 2026 18:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  16 DEC 2026 21:42
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -774,53 +774,53 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 {/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
 
 [2{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}]
-<figures/open_loop_simulation.png, id=114, 462.528pt x 346.896pt>
+<figures/open_loop_simulation.png, id=131, 462.528pt x 346.896pt>
 File: figures/open_loop_simulation.png Graphic file (type png)
 <use figures/open_loop_simulation.png>
-Package pdftex.def Info: figures/open_loop_simulation.png  used on input line 137.
+Package pdftex.def Info: figures/open_loop_simulation.png  used on input line 152.
 (pdftex.def)             Requested size: 375.80544pt x 281.86818pt.
-<figures/pd_single_axis_plant_simulation.png, id=116, 462.528pt x 346.896pt>
+<figures/pd_single_axis_plant_simulation.png, id=133, 462.528pt x 346.896pt>
 File: figures/pd_single_axis_plant_simulation.png Graphic file (type png)
 <use figures/pd_single_axis_plant_simulation.png>
-Package pdftex.def Info: figures/pd_single_axis_plant_simulation.png  used on input line 148.
+Package pdftex.def Info: figures/pd_single_axis_plant_simulation.png  used on input line 163.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/pd_phase_portrait.png, id=117, 462.528pt x 346.896pt>
+<figures/pd_phase_portrait.png, id=134, 462.528pt x 346.896pt>
 File: figures/pd_phase_portrait.png Graphic file (type png)
 <use figures/pd_phase_portrait.png>
-Package pdftex.def Info: figures/pd_phase_portrait.png  used on input line 154.
+Package pdftex.def Info: figures/pd_phase_portrait.png  used on input line 169.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/pd_control_input.png, id=118, 462.528pt x 346.896pt>
+<figures/pd_control_input.png, id=135, 462.528pt x 346.896pt>
 File: figures/pd_control_input.png Graphic file (type png)
 <use figures/pd_control_input.png>
-Package pdftex.def Info: figures/pd_control_input.png  used on input line 161.
+Package pdftex.def Info: figures/pd_control_input.png  used on input line 176.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/pd_disturbance_input.png, id=119, 462.528pt x 346.896pt>
+<figures/pd_disturbance_input.png, id=136, 462.528pt x 346.896pt>
 File: figures/pd_disturbance_input.png Graphic file (type png)
 <use figures/pd_disturbance_input.png>
-Package pdftex.def Info: figures/pd_disturbance_input.png  used on input line 167.
+Package pdftex.def Info: figures/pd_disturbance_input.png  used on input line 182.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
 
 
 [3 <./figures/open_loop_simulation.png>]
-<figures/single_axis_plant_simulation.png, id=128, 462.528pt x 346.896pt>
+<figures/single_axis_plant_simulation.png, id=145, 462.528pt x 346.896pt>
 File: figures/single_axis_plant_simulation.png Graphic file (type png)
 <use figures/single_axis_plant_simulation.png>
-Package pdftex.def Info: figures/single_axis_plant_simulation.png  used on input line 180.
+Package pdftex.def Info: figures/single_axis_plant_simulation.png  used on input line 195.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/phase_portrait.png, id=129, 462.528pt x 346.896pt>
+<figures/phase_portrait.png, id=146, 462.528pt x 346.896pt>
 File: figures/phase_portrait.png Graphic file (type png)
 <use figures/phase_portrait.png>
-Package pdftex.def Info: figures/phase_portrait.png  used on input line 186.
+Package pdftex.def Info: figures/phase_portrait.png  used on input line 201.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/control_input.png, id=130, 462.528pt x 346.896pt>
+<figures/control_input.png, id=147, 462.528pt x 346.896pt>
 File: figures/control_input.png Graphic file (type png)
 <use figures/control_input.png>
-Package pdftex.def Info: figures/control_input.png  used on input line 193.
+Package pdftex.def Info: figures/control_input.png  used on input line 208.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/disturbance_input.png, id=131, 462.528pt x 346.896pt>
+<figures/disturbance_input.png, id=148, 462.528pt x 346.896pt>
 File: figures/disturbance_input.png Graphic file (type png)
 <use figures/disturbance_input.png>
-Package pdftex.def Info: figures/disturbance_input.png  used on input line 199.
+Package pdftex.def Info: figures/disturbance_input.png  used on input line 214.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
 
 
@@ -832,41 +832,11 @@ Package pdftex.def Info: figures/disturbance_input.png  used on input line 199.
 
 [7]
 
-LaTeX Warning: Reference `fig:stability-condition' on page 8 undefined on input line 375.
-
-
-
 [8]
-
-[9] 
-enddocument/afterlastpage (AED): lastpage setting LastPage.
-runsystem(latexminted cleantemp  --timestamp 20261216182941 E98D2F001DA5678B39482EFBDF5770DC)...executed safely (allowed).
-
-(build/report.aux)
- ***********
-LaTeX2e <2024-11-01> patch level 2
-L3 programming layer <2025-01-18>
- ***********
-
-
-LaTeX Warning: There were undefined references.
-
-Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 05EAA87D66949BFD94E50417D7790DEA;3725.
- ) 
-Here is how much of TeX's memory you used:
- 21123 strings out of 473190
- 394368 string characters out of 5715801
- 960056 words of memory out of 5000000
- 43891 multiletter control sequences out of 15000+600000
- 611343 words of font info for 122 fonts, out of 8000000 for 9000
- 1141 hyphenation exceptions out of 8191
- 85i,20n,93p,1070b,634s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr17.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy7.pfb>
-Output written on build/report.pdf (9 pages, 607771 bytes).
-PDF statistics:
- 294 PDF objects out of 1000 (max. 8388607)
- 228 compressed objects within 3 object streams
- 69 named destinations out of 1000 (max. 500000)
- 30902 words of extra memory for PDF output out of 35830 (max. 10000000)
-
+<figures/stability_ensemble_trajectories.png, id=203, 462.528pt x 346.896pt>
+File: figures/stability_ensemble_trajectories.png Graphic file (type png)
+<use figures/stability_ensemble_trajectories.png>
+Package pdftex.def Info: figures/stability_ensemble_trajectories.png  used on input line 463.
+(pdftex.def)             Requested size: 328.82707pt x 246.63135pt.
+<figures/stability_ensemble_phase_portraits.png, id=204, 462.528pt x 346.896pt>
+File: figures/stability_ensemble_phase_portra
