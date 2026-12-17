@@ -1,0 +1,57 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+
+\usepackage{basic} % thank you Brian Jones for the template
+\setterm{Fall}
+\setclass{PHYS 4202}
+
+\usepackage{minted}
+
+
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font=small,labelfont=bf}
+
+\usepackage{braket}
+
+\usepackage{float}
+\usepackage{subcaption}
+
+\usepackage{algorithm} 
+\usepackage{algpseudocode}
+\algnewcommand{\Let}{\State \textbf{let}\ }
+\algnewcommand{\Set}{\State \textbf{set}\ }
+
+\usepackage{hyperref}
+
+
+
+\begin{document}
+
+\createtitle{Numerical Integration and Kalman Filtering for Simulated UAV Attitude Control}{C.J. DuHamel}
+
+\section{Introduction}
+
+This project aims to explore the effect of numerical integration methods and parameters on the stability of a feedback control system for a simplified simulated UAV, along with Kalman filtering, a state estimation algorithm that attempts to estimate the state of a system from a series of noisy measurements. These will be tested using Monte Carlo simulations, which will allow us to explore the effect of different parameters on both numerical and vehicle stability. 
+
+\section{Background}
+
+Feedback control systems are used in many applications, from steering particle accelerator beams with magnets to controlling the attitude (orientation) of an aerial vehicle. The goal of a controller in a feedback control system is to drive the system to a desired state. For a plane, this is often a desired orientation, such as level flight. To do this, the controller must be able to read noisy time series measurements of the system's state (accelerometers, magnetometers, gyroscopes, etc.) and use these to estimate the state of the system. The controller then uses this estimated state to calculate the control inputs that would drive the system to the desired state.
+
+Numerical integration is a core component of simulations of physical systems. We use numerical integration to evolve the state of a system forward in time, given a known set of differential equations and initial conditions. The choice and parameters of the numerical integration method have a major impact on the numerical stability of the simulation. However, feedback control systems have their own stability criteria that is defined differently from numerical stability. System stability is defined as the ability of a system to return to a desired state after being perturbed. An integrator may be numerically stable, but if the system is unstable, the controller will not be able to drive the system to the desired state. On the other hand, a system may be stable, but if the numerical integration method is unstable, the simulation will not accurately reflect the behavior of the system. 
+
+In order for a controller to drive the system to its desired state, it must know the system's current state. However, this is not as simple as working with your average idealized system (such as a simple harmonic oscillator). In a real system, the controller knows the state using time series measurements from sensors, which are not perfect measurements of the system's state, and often no single sensor can measure the entire state of the system. Kalman filtering is an algorithm for state estimation that uses noisy time series measurements and estimates the state of the system. 
+
+\section{Proposal}
+
+The goal of the first part of this project is to explore the effect of numerical integration methods and parameters on feedback control system stability and test PID controller performance with different numerical integration methods and parameters. I will implement a computational model of a simplified UAV's attitude dynamics and a PID controller to control the UAV's orientation. I will then run simulations to test the effect of different numerical integration methods and parameters on the stability of the feedback control system, along with deriving the stability criteria for the system and comparing it to the numerical stability criteria.
+
+For the second part, I will implement a discrete Kalman filter to estimate the state of the UAV from noisy measurements. I will then run Monte Carlo simulations to test the effect of different parameters on the performance of the Kalman filter with randomness inserted in the form of external forces and disturbances along with noise in the measurements. I will also explore the effect of different numerical integration methods and parameters on the performance of the Kalman filter.
+
+In summary, this project will explore numerical integration methods in a real world aplication, combined with feedback control,state estimation, and phsyical system modeling, three core components of many real world systems that involve numerical methods with physical constraints. All of this will be tested in a monte Carlo style framework, which will allow us to evaluate the effect of the components of the experiments statistically. 
+
+
+\end{document}

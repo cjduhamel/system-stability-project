@@ -1,0 +1,380 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+
+\usepackage{basic} % thank you Brian Jones for the template
+\setterm{Fall}
+\setclass{PHYS 4202}
+
+\usepackage{minted}
+
+
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font=small,labelfont=bf}
+
+\usepackage{braket}
+
+\usepackage{float}
+\usepackage{subcaption}
+
+\usepackage{algorithm} 
+\usepackage{algpseudocode}
+\algnewcommand{\Let}{\State \textbf{let}\ }
+\algnewcommand{\Set}{\State \textbf{set}\ }
+
+\usepackage{hyperref}
+
+
+
+\begin{document}
+
+\createtitle{Numerical Integration and Kalman Filtering for Simulated UAV Attitude Control}{C.J. DuHamel}
+
+\section{Introduction}
+
+\section{Background}
+\subsection{PID Controllers}
+
+\section{Part 1: Building the Simulation}
+
+\subsection{Initial Plant Model}
+
+For a simple single-axis attitude control system, we can model the dynamics of the UAV as a second-order linear system. This gives us a set of the following coupled differential equations:
+
+\begin{align}
+    \dot{\theta}(t) &= \omega(t) \\
+    J\dot{\omega}(t) &= u(t) + d(t)
+\end{align}
+
+Where $\theta(t)$ is the angular position, $\omega(t)$ is the angular velocity (i.e. roll rate), $J$ is the moment of inertia of the UAV, $u(t)$ is the control input (torque), and $d(t)$ is an external disturbance torque.
+
+There are two different kinds of primary systems in control theory: open-loop and closed-loop systems. An open-loop system is one where the control input is applied without any feedback from the output. In contrast, a closed-loop system uses feedback from the output to adjust the control input in order to achieve a desired output. An open loop example for this system would be a constant torque ($u(t) = u_0$) applied to the UAV, while a closed-loop example would involve a controller that takes as input the measured state of the UAV (i.e. $\theta(t)$ and $\omega(t)$) and adjusts the control input accordingly. For our system, we can derive analytical solutions for specific cases of open-loop and closed-loop control as follows:
+
+\subsubsection{Open-Loop Control}
+
+Begin with the open-loop system with no disturbances ($d(t) = 0$) and a constant control input $u(t) = u_0$. The equations of motion become:
+\begin{align*}
+    \dot{\theta}(t) &= \omega(t) \\
+    J\dot{\omega}(t) &= u_0
+\end{align*}
+
+To solve these equations, we can integrate the second equation to find $\omega(t)$:
+\begin{align*}
+    \omega(t) &= \omega(0) + \int_{0}^{t} \frac{u_0}{J} d\tau \\
+    \omega(t) &= \frac{u_0}{J} t + \omega(0)
+\end{align*}
+
+We can then substitute this expression for $\omega(t)$ into the first equation and integrate again to find $\theta(t)$:
+\begin{align*}
+    \theta(t) &= \theta(0) + \int_{0}^{t} \omega(\tau) d\tau \\
+    \theta(t) &= \theta(0) + \int_{0}^{t} \left( \frac{u_0}{J} \tau + \omega(0) \right) d\tau \\
+    \theta(t) &= \frac{u_0}{2J} t^2 + \omega(0) t + \theta(0)
+\end{align*}
+
+If we assume 0 initial conditions ($\theta(0) = 0$, $\omega(0) = 0$), we can simplify the equations to:
+\begin{align}
+    \omega(t) &= \frac{u_0}{J} t \\
+    \theta(t) &= \frac{u_0}{2J} t^2
+\end{align}
+
+These give us the analytical solutions for the open-loop system with no disturbances and a constant control input, and we can compare the trajectories of the UAV's angular position and velocity to those obtained from numerical integration methods.
+
+\subsubsection{Closed-Loop Control}
+
+For a closed loop system, instead of finding full analytical trajectories, we can instead identify the steady-state behavior of the system, assuming the closed loop is asymptotically stable. We use the measured roll rate for derivative feedback, consistent with the implemented controller. Consider a simple PD controller with a roll command of $r(t) = 0$ and a control law of the form:
+\begin{align}
+    u(t) &= K_p (r(t) - \theta(t)) - K_d \omega(t) \\
+    u(t) &= -K_p \theta(t) - K_d \omega(t)
+\end{align}
+
+The system's steady-state occurs when the time derivatives of the state variables are zero, i.e. $\dot{\theta}(t) = 0$ and $\dot{\omega}(t) = 0$. For a constant disturbance torque $d(t) = d_0$, we can set the equations of motion to zero and solve for the steady-state values of $\theta(t)$ and $\omega(t)$:
+\begin{align}
+    0 &= \omega_{ss} \\
+    0 &= -K_p \theta_{ss} - K_d \omega_{ss} + d_0
+\end{align} 
+
+Since $\omega_{ss} = 0$, we can substitute this into the second equation to find:
+\begin{align}
+    0 &= -K_p \theta_{ss} + d_0 \\
+    \theta_{ss} &= \frac{d_0}{K_p} \label{eq:ss-pd}
+\end{align}
+
+This gives us the steady-state value of the angular position $\theta_{ss}$ in terms of the disturbance torque $d_0$ and the proportional gain $K_p$. We can see that increasing $K_p$ will reduce the steady-state error, while increasing $K_d$ will not affect the steady-state error but will affect the transient response of the system.
+
+This can be extended to a PID controller by adding an integral term to the control law:
+\begin{align}
+    u(t) &= K_p (r(t) - \theta(t)) - K_d \omega(t) + K_i \int_{0}^{t} (r(\tau) - \theta(\tau)) d\tau \\
+    u(t) &= -K_p \theta(t) - K_d \omega(t) - K_i \int_{0}^{t} \theta(\tau) d\tau
+\end{align}
+
+Because our roll command is zero, the error is $-\theta(t)$, which gives the negative integral term above. Define the integral state as $z(t) = \int_{0}^{t}(r(\tau) - \theta(\tau))d\tau$, with $z(0)=0$. At equilibrium, all three state derivatives must be zero. For a constant roll command $r_0$ and disturbance torque $d_0$, this gives:
+\begin{align}
+    0 &= \omega_{ss} \\
+    0 &= K_p(r_0 - \theta_{ss}) - K_d \omega_{ss} + K_i z_{ss} + d_0 \\
+    0 &= r_0 - \theta_{ss}
+\end{align}
+
+For $K_i \ne 0$, we can solve for the steady-state values:
+\begin{align}
+    \theta_{ss} &= r_0, \qquad \omega_{ss} = 0, \qquad z_{ss} = -\frac{d_0}{K_i} \label{eq:ss-pid} \\
+    u_{ss} &= -d_0
+\end{align}
+
+For our zero roll command, this gives $\theta_{ss}=0$. The integral term supplies the torque needed to balance the constant disturbance without a steady-state angle error. For PD control with a nonzero constant command, the corresponding equilibrium is $\theta_{ss}=r_0+d_0/K_p$, $\omega_{ss}=0$.
+
+Equations \ref{eq:ss-pd} and \ref{eq:ss-pid} give us the steady-state values for PD and PID control, respectively, which we can compare against the numerical simulations. With Gaussian disturbances, individual trajectories continue to fluctuate. For a stable linear closed loop, the long-time mean values follow the same equilibrium equations with $d_0$ replaced by the disturbance mean. The PD example uses a constant disturbance of $0.01$ N m, while the PID example uses zero-mean Gaussian disturbances with a standard deviation of $0.01$ N m, so the examples use different disturbance means.
+
+
+\subsection{Numerical Results}
+
+\subsubsection{Open-Loop Trajectories}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/open_loop_simulation.png}
+    \caption{Numerical and analytical open-loop trajectories.}
+    \label{fig:open-loop}
+\end{figure}
+
+\subsubsection{PD Control with Constant Disturbance}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/pd_single_axis_plant_simulation.png}
+        \caption{States and analytical steady state.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/pd_phase_portrait.png}
+        \caption{Phase portrait.}
+    \end{subfigure}
+
+    \medskip
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/pd_control_input.png}
+        \caption{Control torque.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/pd_disturbance_input.png}
+        \caption{Constant disturbance torque.}
+    \end{subfigure}
+    \caption{PD response to a constant disturbance.}
+    \label{fig:pd-results}
+\end{figure}
+
+\subsubsection{PID Control with Gaussian Disturbance}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/single_axis_plant_simulation.png}
+        \caption{States and analytical equilibrium.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/phase_portrait.png}
+        \caption{Phase portrait.}
+    \end{subfigure}
+
+    \medskip
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/control_input.png}
+        \caption{Control torque.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/disturbance_input.png}
+        \caption{Gaussian disturbance torque.}
+    \end{subfigure}
+    \caption{PID response to Gaussian disturbances.}
+    \label{fig:pid-results}
+\end{figure}
+
+\subsubsection{RMSE Comparison}
+
+The RMSE is calculated over all 801 samples from $t=0$ to $8$ s, including the initial state:
+\[
+    \mathrm{RMSE}(x) = \sqrt{\frac{1}{N}\sum_{i=0}^{N-1}\left(x_i - x_{\mathrm{analytic},i}\right)^2}.
+\]
+The open-loop reference is the analytical trajectory. For PD and PID control, the references are the analytical steady-state values plotted above, so these errors include the transient response and, for PID control, Gaussian noise. They measure deviation from equilibrium rather than integration error. The PID values and plots use a single Gaussian disturbance realization with NumPy random seed 42.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lcc}
+        \toprule
+        Example & Angle RMSE (rad) & Roll rate RMSE (rad/s) \\
+        \midrule
+        Open loop & $1.4475 \times 10^{-13}$ & $6.2791 \times 10^{-14}$ \\
+        PD, constant disturbance & $1.1741 \times 10^{-2}$ & $4.2097 \times 10^{-2}$ \\
+        PID, Gaussian disturbance & $1.4603 \times 10^{-2}$ & $6.1967 \times 10^{-2}$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{RMSE relative to the analytical references.}
+    \label{tab:rmse-results}
+\end{table}
+
+
+
+\section{Part 2: Physical Stability, Numerical Stability, and Accuracy}
+
+\subsection{Deriving the Transfer Function for the Closed-Loop System}
+The transfer function of a Linear and Time-Invariant (LTI) system is a mathematical representation in the Laplace domain that relates the input of the system to its output. Specifically, it is defined as the ratio of the Laplace transform of the output to the Laplace transform of the input, assuming all initial conditions are zero. Zero initial conditions isolate the response to the input without contributions from the initial state; they do not determine whether the system is LTI. The general form of a transfer function is given by:
+\[
+    T(s) = \frac{Y(s)}{U(s)}
+\]
+
+where $T(s)$ is the transfer function, $Y(s)$ is the Laplace transform of the output, and $U(s)$ is the Laplace transform of the input. For the plant alone with $d(t)=0$, the torque-to-angle transfer function is $G(s)=\Theta(s)/U(s)=1/(Js^2)$. Here we derive the closed-loop transfer functions from the roll command and disturbance torque to the roll angle. The first derivation starts from the differential equations and applies the Laplace transform. The second starts from the closed-loop state-space representation. Both are detailed below.
+
+These derivations describe the continuous-time controller. In the simulation, the integral error is updated once per timestep and the resulting control and disturbance torques are held constant during each plant integration step.
+
+\subsubsection{Derivation from the Differential Equations}
+
+We begin with the plant's differential equations:
+\begin{align}
+    \dot{\theta}(t) &= \omega(t) \\
+    J\dot{\omega}(t) &= u(t) + d(t)
+\end{align}
+
+Because we are interested in how the system responds to the roll command, we first set $d(t) = 0$. We can then replace our input $u(t)$ with the control law $u(t) = K_p (r(t) - \theta(t)) - K_d \omega(t) + K_i \int_{0}^{t} (r(\tau) - \theta(\tau)) d\tau$. We can then take the Laplace transform of both sides of the equations, assuming zero initial conditions, to obtain:
+\begin{align}
+    s\Theta(s) &= \Omega(s) \\
+    Js\Omega(s) &= K_p (R(s) - \Theta(s)) - K_d \Omega(s) + K_i \frac{1}{s} (R(s) - \Theta(s))
+\end{align}
+
+from which we can solve for the transfer function $T(s) = \frac{\Theta(s)}{R(s)}$:
+\[
+    T(s) = \frac{K_p + K_i/s}{J s^2 + K_d s + K_p + K_i/s}
+    = \frac{K_p s + K_i}{J s^3 + K_d s^2 + K_p s + K_i}
+\]
+
+This is the transfer function that describes the relationship between the roll command input $r(t)$ and the angular position output $\theta(t)$ of the single-axis plant under PID control. The plant transfer function $G(s)$ instead relates the applied torque $u(t)$ to the roll angle. We can also derive the transfer function that describes the relationship between the disturbance input $d(t)$ and the angular position output $\theta(t)$ by setting $R(s) = 0$ and solving for $T_d(s) = \frac{\Theta(s)}{D(s)}$:
+\[
+    T_d(s) = \frac{1}{J s^2 + K_d s + K_p + K_i/s}
+    = \frac{s}{J s^3 + K_d s^2 + K_p s + K_i}
+\]
+
+\subsubsection{Derivation from the State-Space Representation}
+
+We start from the closed-loop state-space model with $\mathbf{x}(t) = (\theta(t), \omega(t), z(t))^{\mathrm{T}}$, where $\omega(t) = \dot{\theta}(t)$ and $\dot{z}(t) = r(t) - \theta(t)$. Using derivative feedback on the roll rate, the control law is $u(t) = K_p(r(t) - \theta(t)) - K_d\omega(t) + K_i z(t)$. The state and output equations are:
+\begin{align}
+    \dot{\mathbf{x}}(t)
+    &= \underbrace{\begin{bmatrix}
+        0 & 1 & 0 \\
+        -K_p/J & -K_d/J & K_i/J \\
+        -1 & 0 & 0
+    \end{bmatrix}}_{A_{\mathrm{cl}}} \mathbf{x}(t)
+    + \underbrace{\begin{bmatrix} 0 \\ K_p/J \\ 1 \end{bmatrix}}_{B_r} r(t)
+    + \underbrace{\begin{bmatrix} 0 \\ 1/J \\ 0 \end{bmatrix}}_{B_d} d(t), \\
+    \theta(t)
+    &= \underbrace{\begin{bmatrix} 1 & 0 & 0 \end{bmatrix}}_{C} \mathbf{x}(t).
+\end{align}
+
+
+We can then take the Laplace transform of both sides of the state and output equations, assuming zero initial conditions, to obtain:
+\begin{align}
+    s\mathbf{X}(s) &= A_{\mathrm{cl}} \mathbf{X}(s) + B_r R(s) + B_d D(s) \\
+    \Theta(s) &= C \mathbf{X}(s)
+\end{align}
+
+We then rearrange and solve for $\mathbf{X}(s)$:
+\begin{align}
+    (sI - A_{\mathrm{cl}}) \mathbf{X}(s) &= B_r R(s) + B_d D(s) \\
+    \mathbf{X}(s) &= (sI - A_{\mathrm{cl}})^{-1} B_r R(s) + (sI - A_{\mathrm{cl}})^{-1} B_d D(s)
+\end{align}
+
+Next, we substitute this expression for $\mathbf{X}(s)$ into the output equation to obtain:
+\begin{align}
+    \Theta(s) &= C (sI - A_{\mathrm{cl}})^{-1} B_r R(s) + C (sI - A_{\mathrm{cl}})^{-1} B_d D(s)
+\end{align}
+
+Before we can solve for the transfer functions, we need to compute the inverse of $(sI - A_{\mathrm{cl}})$:
+\[
+    (sI - A_{\mathrm{cl}})^{-1} = \frac{1}{\det(sI - A_{\mathrm{cl}})} \mathrm{adj}(sI - A_{\mathrm{cl}})
+\]
+
+with $\mathrm{adj}(sI - A_{\mathrm{cl}})$ being the adjugate of $(sI - A_{\mathrm{cl}})$. The determinant is given by:
+\begin{align}
+    \det(sI - A_{\mathrm{cl}}) &= \det\begin{bmatrix}
+        s & -1 & 0 \\
+        K_p/J & s + K_d/J & -K_i/J \\
+        1 & 0 & s
+    \end{bmatrix} \\
+    &= s^2(s + K_d/J) + (K_p/J)s + K_i/J \\
+    &= s^3 + (K_d/J)s^2 + (K_p/J)s + (K_i/J) \label{eq:determinant}
+\end{align}
+
+This determinant is a very important quantity because it is the characteristic polynomial of the closed-loop system. The roots of this polynomial will help us determine the stability of the system later on. The adjugate is a difficult quantity to compute by hand, but we can use a symbolic math library like SymPy to compute it for us. However, we are only interested in the first row of the adjugate because $C$ selects the first row of the matrix. This first row is given by:
+\begin{align}
+    \mathrm{adj}(sI - A_{\mathrm{cl}})_{1,:} &= \begin{bmatrix}
+        (s + K_d/J)s - (-K_i/J)(0) & -(-1)s - 0 & (-1)(-K_i/J) - (s + K_d/J)(0)
+    \end{bmatrix} \\
+    &= \begin{bmatrix}
+        s^2 + (K_d/J)s & s & K_i/J
+    \end{bmatrix}
+\end{align}
+
+Finally, we can substitute the determinant and adjugate into the expression for $\Theta(s)$ to obtain:
+\begin{align}
+    \Theta(s) &= C (sI - A_{\mathrm{cl}})^{-1} B_r R(s) + C (sI - A_{\mathrm{cl}})^{-1} B_d D(s) \\
+    &= \frac{C \mathrm{adj}(sI - A_{\mathrm{cl}}) B_r}{\det(sI - A_{\mathrm{cl}})} R(s) + \frac{C \mathrm{adj}(sI - A_{\mathrm{cl}}) B_d}{\det(sI - A_{\mathrm{cl}})} D(s) \\
+    &= \frac{(K_p s + K_i)/J}{s^3 + (K_d/J)s^2 + (K_p/J)s + K_i/J} R(s)
+    + \frac{s/J}{s^3 + (K_d/J)s^2 + (K_p/J)s + K_i/J} D(s)
+\end{align}
+
+From here, like before, we can either set $D(s) = 0$ and solve for the transfer function $T(s) = \frac{\Theta(s)}{R(s)}$ or set $R(s) = 0$ and solve for the transfer function $T_d(s) = \frac{\Theta(s)}{D(s)}$. We obtain the same results as before:
+\[
+    T(s) = \frac{K_p s + K_i}{J s^3 + K_d s^2 + K_p s + K_i}, \quad
+    T_d(s) = \frac{s}{J s^3 + K_d s^2 + K_p s + K_i}
+\]
+
+While this derrivation requires significantly more linear algebra and is less straightforward, it gives us some valuable information about the system. The state space representation is both powerful because it allows us to derive the transfer function and characteristic polynomial of the closed-loop system, but it also is computationally efficient since matrix operations can be performed quickly and easily with numerical libraries like NumPy and hardware acceleration with tools like CUDA and PyTorch. This is especially important for high-dimensional systems where the state-space representation can be more compact than the differential equations.
+
+\subsection{Derivation of the Continuous Closed-Loop Stability Condition}
+
+The Routh-Hurwitz criterion states that a polynomial is stable if all of its roots have negative real parts. The polynomial we are interested in is the characteristic polynomial of the closed-loop system. This characteristic polynomial is given by the determinant of $(sI - A_{\mathrm{cl}})$, which we computed in Equation \ref{eq:determinant}:
+\[
+    p(s) = s^3 + \frac{K_d}{J}s^2 + \frac{K_p}{J}s + \frac{K_i}{J}
+\]
+
+It may be valuable to notice that the characteristic polynomial is also equal to the denominator of the transfer functions we derived earlier, divided by the leading coefficient $J$ (in general, the characteristic polynomial involves taking the denominator of a reduced transfer function and multiplying by the inverse of the leading coefficient). In addition, the roots of the characteristic polynomial are the eigenvalues of the closed-loop system matrix $A_{\mathrm{cl}}$, with the eigenvectors being the corresponding modes of the system. This gives us multiple avenues to analyze the stability of the closed-loop system using the characteristic polynomial, the transfer function, or the state-space representation along with the Routh-Hurwitz criterion.
+
+When analyzing stability, we use the Routh-Hurwitz criterion to determine what each of the system's modes are doing, and we look to see if any of them grow exponentially with time, rather than decaying to zero. This is equivalent to checking if any of the roots of the characteristic polynomial have positive real parts, which, using the fact that the roots of the characteristic polynomial are the eigenvalues of the closed-loop system matrix, is equivalent to checking if any of the eigenvalues of the closed-loop system matrix have positive real parts. 
+
+Our plant and controller are both linear and time-invariant, so we can analyze the stability of the closed-loop system using the Routh-Hurwitz criterion. Our characteristic polynomial is a third-order polynomial, so we can use the special case of the Routh-Hurwitz criterion for third-order polynomials. For a third-order polynomial of the form:
+\[
+    p(s) = a_3 s^3 + a_2 s^2 + a_1 s + a_0
+\]
+The Routh-Hurwitz criterion states that the polynomial is stable if and only if:
+\begin{enumerate}
+    \item All coefficients are positive: $a_3 > 0$, $a_2 > 0$, $a_1 > 0$, $a_0 > 0$
+    \item The following inequality holds: $a_2 a_1 > a_3 a_0$
+\end{enumerate}
+
+In our case, since $J > 0$, it must be that $K_d > 0$, $K_p > 0$, and $K_i > 0$ for the first condition to hold. The second condition, gives us the following inequality:
+\[
+    \frac{K_d}{J} \cdot \frac{K_p}{J} > \frac{1}{J} \cdot \frac{K_i}{J}
+\]
+Multiplying both sides by $J^2$ gives us the final stability condition:
+\[
+    K_d K_p > K_i
+\]
+
+So for our closed-loop system to be stable, we must have $K_d > 0$, $K_p > 0$, $K_i > 0$, and $K_d K_p > K_i$. We can demonstrate the validity of this stability condition by repeating the previous simulations with different sets of PID gains that satisfy or violate the stability condition. The ensemble of simulations is shown in Figure \ref{fig:stability-condition}.
+\end{document}
+
+
+
+
