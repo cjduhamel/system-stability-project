@@ -681,6 +681,9 @@ Figure \ref{fig:complex-mode-step-size} compares $h=0.1$, where both methods are
 
 From these figures, we can see a clear relationship between system stability and numerical stability. Again, it is important to note the difference between system instability and apparent system instability due to numerical instability. In the first case, the continuous system is actually unstable, and as it evolves in time continuously, one or more of its modes grow exponentially. In the second case, the continuous system is actually stable, but the numerical method used to simulate it is unstable, and as it evolves in time discretely, one or more of its modes grow exponentially. The important relationship that we have established is that numerical instability can cause a stable system to appear unstable, and the required time step size for various integration methods is determined by properties of the system itself, such as the eigenvalues of the closed-loop system matrix. These properties are the same properties that determine the stability of the system itself, so numerical stability is closely related to system stability, but they are not the same thing.
 
+\section{AI Use Statement}
+
+I used AI similarly to previous assignments, primarily Githb copilot for redundant and repetative code completions. I also used ChatGPT/Codex to assist with things like Latex formatting and developing my understanding. Additionally, I used ChatGPT to help with formatting the console output and porting figures and results into the report. I also used ChatGPT to help verify the corectness of my derivations. I did not use AI to generate any of text for the report.
 
 \end{document}
 

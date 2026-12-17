@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  17 DEC 2026 00:16
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  17 DEC 2026 00:28
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -772,7 +772,7 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 [1{/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}
 
 {/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
-<figures/open_loop_simulation.png, id=105, 462.528pt x 346.896pt>
+<figures/open_loop_simulation.png, id=109, 462.528pt x 346.896pt>
 File: figures/open_loop_simulation.png Graphic file (type png)
 <use figures/open_loop_simulation.png>
 Package pdftex.def Info: figures/open_loop_simulation.png  used on input line 147.
@@ -780,22 +780,22 @@ Package pdftex.def Info: figures/open_loop_simulation.png  used on input line 14
 
 
 [2{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}]
-<figures/pd_single_axis_plant_simulation.png, id=117, 462.528pt x 346.896pt>
+<figures/pd_single_axis_plant_simulation.png, id=121, 462.528pt x 346.896pt>
 File: figures/pd_single_axis_plant_simulation.png Graphic file (type png)
 <use figures/pd_single_axis_plant_simulation.png>
 Package pdftex.def Info: figures/pd_single_axis_plant_simulation.png  used on input line 158.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/pd_phase_portrait.png, id=118, 462.528pt x 346.896pt>
+<figures/pd_phase_portrait.png, id=122, 462.528pt x 346.896pt>
 File: figures/pd_phase_portrait.png Graphic file (type png)
 <use figures/pd_phase_portrait.png>
 Package pdftex.def Info: figures/pd_phase_portrait.png  used on input line 164.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/pd_control_input.png, id=119, 462.528pt x 346.896pt>
+<figures/pd_control_input.png, id=123, 462.528pt x 346.896pt>
 File: figures/pd_control_input.png Graphic file (type png)
 <use figures/pd_control_input.png>
 Package pdftex.def Info: figures/pd_control_input.png  used on input line 171.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/pd_disturbance_input.png, id=120, 462.528pt x 346.896pt>
+<figures/pd_disturbance_input.png, id=124, 462.528pt x 346.896pt>
 File: figures/pd_disturbance_input.png Graphic file (type png)
 <use figures/pd_disturbance_input.png>
 Package pdftex.def Info: figures/pd_disturbance_input.png  used on input line 177.
@@ -803,22 +803,22 @@ Package pdftex.def Info: figures/pd_disturbance_input.png  used on input line 17
 
 
 [3 <./figures/open_loop_simulation.png>]
-<figures/single_axis_plant_simulation.png, id=129, 462.528pt x 346.896pt>
+<figures/single_axis_plant_simulation.png, id=133, 462.528pt x 346.896pt>
 File: figures/single_axis_plant_simulation.png Graphic file (type png)
 <use figures/single_axis_plant_simulation.png>
 Package pdftex.def Info: figures/single_axis_plant_simulation.png  used on input line 190.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/phase_portrait.png, id=130, 462.528pt x 346.896pt>
+<figures/phase_portrait.png, id=134, 462.528pt x 346.896pt>
 File: figures/phase_portrait.png Graphic file (type png)
 <use figures/phase_portrait.png>
 Package pdftex.def Info: figures/phase_portrait.png  used on input line 196.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/control_input.png, id=131, 462.528pt x 346.896pt>
+<figures/control_input.png, id=135, 462.528pt x 346.896pt>
 File: figures/control_input.png Graphic file (type png)
 <use figures/control_input.png>
 Package pdftex.def Info: figures/control_input.png  used on input line 203.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/disturbance_input.png, id=132, 462.528pt x 346.896pt>
+<figures/disturbance_input.png, id=136, 462.528pt x 346.896pt>
 File: figures/disturbance_input.png Graphic file (type png)
 <use figures/disturbance_input.png>
 Package pdftex.def Info: figures/disturbance_input.png  used on input line 209.
@@ -834,17 +834,17 @@ Package pdftex.def Info: figures/disturbance_input.png  used on input line 209.
 [7]
 
 [8]
-<figures/stability_ensemble_trajectories.png, id=187, 462.528pt x 346.896pt>
+<figures/stability_ensemble_trajectories.png, id=191, 462.528pt x 346.896pt>
 File: figures/stability_ensemble_trajectories.png Graphic file (type png)
 <use figures/stability_ensemble_trajectories.png>
 Package pdftex.def Info: figures/stability_ensemble_trajectories.png  used on input line 458.
 (pdftex.def)             Requested size: 328.82707pt x 246.63135pt.
-<figures/stability_ensemble_phase_portraits.png, id=188, 462.528pt x 346.896pt>
+<figures/stability_ensemble_phase_portraits.png, id=192, 462.528pt x 346.896pt>
 File: figures/stability_ensemble_phase_portraits.png Graphic file (type png)
 <use figures/stability_ensemble_phase_portraits.png>
 Package pdftex.def Info: figures/stability_ensemble_phase_portraits.png  used on input line 465.
 (pdftex.def)             Requested size: 225.4804pt x 169.11243pt.
-<figures/stability_ensemble_control_inputs.png, id=189, 462.528pt x 346.896pt>
+<figures/stability_ensemble_control_inputs.png, id=193, 462.528pt x 346.896pt>
 File: figures/stability_ensemble_control_inputs.png Graphic file (type png)
 <use figures/stability_ensemble_control_inputs.png>
 Package pdftex.def Info: figures/stability_ensemble_control_inputs.png  used on input line 471.
@@ -862,17 +862,17 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9> on input line 618.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <6> on input line 618.
-<figures/real_eigenvalue_ensemble_trajectories.png, id=217, 650.43pt x 433.62pt>
+<figures/real_eigenvalue_ensemble_trajectories.png, id=221, 650.43pt x 433.62pt>
 File: figures/real_eigenvalue_ensemble_trajectories.png Graphic file (type png)
 <use figures/real_eigenvalue_ensemble_trajectories.png>
 Package pdftex.def Info: figures/real_eigenvalue_ensemble_trajectories.png  used on input line 635.
 (pdftex.def)             Requested size: 328.82707pt x 219.22449pt.
-<figures/real_eigenvalue_ensemble_phase_portraits.png, id=218, 650.43pt x 433.62pt>
+<figures/real_eigenvalue_ensemble_phase_portraits.png, id=222, 650.43pt x 433.62pt>
 File: figures/real_eigenvalue_ensemble_phase_portraits.png Graphic file (type png)
 <use figures/real_eigenvalue_ensemble_phase_portraits.png>
 Package pdftex.def Info: figures/real_eigenvalue_ensemble_phase_portraits.png  used on input line 642.
 (pdftex.def)             Requested size: 225.4804pt x 150.32025pt.
-<figures/real_eigenvalue_ensemble_control_inputs.png, id=219, 650.43pt x 433.62pt>
+<figures/real_eigenvalue_ensemble_control_inputs.png, id=223, 650.43pt x 433.62pt>
 File: figures/real_eigenvalue_ensemble_control_inputs.png Graphic file (type png)
 <use figures/real_eigenvalue_ensemble_control_inputs.png>
 Package pdftex.def Info: figures/real_eigenvalue_ensemble_control_inputs.png  used on input line 648.
@@ -880,17 +880,17 @@ Package pdftex.def Info: figures/real_eigenvalue_ensemble_control_inputs.png  us
 
 
 [13]
-<figures/complex_eigenvalue_ensemble_trajectories.png, id=230, 650.43pt x 433.62pt>
+<figures/complex_eigenvalue_ensemble_trajectories.png, id=234, 650.43pt x 433.62pt>
 File: figures/complex_eigenvalue_ensemble_trajectories.png Graphic file (type png)
 <use figures/complex_eigenvalue_ensemble_trajectories.png>
 Package pdftex.def Info: figures/complex_eigenvalue_ensemble_trajectories.png  used on input line 662.
 (pdftex.def)             Requested size: 328.82707pt x 219.22449pt.
-<figures/complex_eigenvalue_ensemble_phase_portraits.png, id=231, 650.43pt x 433.62pt>
+<figures/complex_eigenvalue_ensemble_phase_portraits.png, id=235, 650.43pt x 433.62pt>
 File: figures/complex_eigenvalue_ensemble_phase_portraits.png Graphic file (type png)
 <use figures/complex_eigenvalue_ensemble_phase_portraits.png>
 Package pdftex.def Info: figures/complex_eigenvalue_ensemble_phase_portraits.png  used on input line 669.
 (pdftex.def)             Requested size: 225.4804pt x 150.32025pt.
-<figures/complex_eigenvalue_ensemble_control_inputs.png, id=232, 650.43pt x 433.62pt>
+<figures/complex_eigenvalue_ensemble_control_inputs.png, id=236, 650.43pt x 433.62pt>
 File: figures/complex_eigenvalue_ensemble_control_inputs.png Graphic file (type png)
 <use figures/complex_eigenvalue_ensemble_control_inputs.png>
 Package pdftex.def Info: figures/complex_eigenvalue_ensemble_control_inputs.png  used on input line 675.
@@ -901,7 +901,7 @@ Package pdftex.def Info: figures/complex_eigenvalue_ensemble_control_inputs.png 
 
 [15 <./figures/complex_eigenvalue_ensemble_trajectories.png> <./figures/complex_eigenvalue_ensemble_phase_portraits.png> <./figures/complex_eigenvalue_ensemble_control_inputs.png>] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
-runsystem(latexminted cleantemp  --timestamp 20261217001638 E98D2F001DA5678B39482EFBDF5770DC)...executed safely (allowed).
+runsystem(latexminted cleantemp  --timestamp 20261217002828 E98D2F001DA5678B39482EFBDF5770DC)...executed safely (allowed).
 
 (build/report.aux)
  ***********
@@ -909,21 +909,21 @@ LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 579DCA2E4D63E0B82105289B6D62AC6F;5072.
+(rerunfilecheck)             Checksum: 250E4DC7C75DBDC01A2E6AE8FBB2505C;5202.
  ) 
 Here is how much of TeX's memory you used:
- 21256 strings out of 473190
- 399092 string characters out of 5715801
- 956889 words of memory out of 5000000
- 43998 multiletter control sequences out of 15000+600000
+ 21258 strings out of 473190
+ 399112 string characters out of 5715801
+ 956872 words of memory out of 5000000
+ 43999 multiletter control sequences out of 15000+600000
  620532 words of font info for 146 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  85i,19n,93p,1174b,634s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr17.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy9.pfb>
-Output written on build/report.pdf (15 pages, 1347275 bytes).
+Output written on build/report.pdf (15 pages, 1348124 bytes).
 PDF statistics:
- 353 PDF objects out of 1000 (max. 8388607)
- 259 compressed objects within 3 object streams
- 61 named destinations out of 1000 (max. 500000)
- 35067 words of extra memory for PDF output out of 35830 (max. 10000000)
+ 357 PDF objects out of 1000 (max. 8388607)
+ 263 compressed objects within 3 object streams
+ 62 named destinations out of 1000 (max. 500000)
+ 35075 words of extra memory for PDF output out of 35830 (max. 10000000)
 
