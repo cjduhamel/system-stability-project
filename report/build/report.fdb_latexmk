@@ -1,5 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1797484555.55585 "report.tex" "build/report.pdf" "report" 1797484558.19557 0
+["pdflatex"] 1797495398.83079 "/Users/cjduhamel/Documents/School/PHYS 4202/final_project/report/report.tex" "build/report.pdf" "report" 1797495401.37545 0
+  "/Users/cjduhamel/Documents/School/PHYS 4202/final_project/report/report.tex" 1797495395.99403 38463 1128c0f99a3ca9c2c0f1b025aa1bffaa ""
   "/Users/cjduhamel/Library/texmf/tex/latex/basic/basic.sty" 1762555909.21295 1448 5970a4ae9ba405f0cc5b1c38217b7eb3 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1202520719 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1202520719 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
@@ -163,8 +164,8 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1758822026 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1741450574 3345740 46b66fdb0378f7bf5921b5eabf1762b8 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "build/report.aux" 1797484558.05951 7488 53d85b958d6251669d57d5618e3350b2 "pdflatex"
-  "build/report.out" 1797484558.06195 5605 1efe07c5f3b1730bf2d2e9fc1950616d "pdflatex"
+  "build/report.aux" 1797495401.25018 7022 f28054ac1c2674dc86ecb01a432e952a "pdflatex"
+  "build/report.out" 1797495401.25159 5072 579dca2e4d63e0b82105289b6d62ac6f "pdflatex"
   "figures/complex_eigenvalue_ensemble_control_inputs.png" 1797484466.9907 114158 a8187dd03c3cada9e86484a1e5370529 ""
   "figures/complex_eigenvalue_ensemble_phase_portraits.png" 1797484466.89515 111068 17895d6db023a73d9fbc833e22198ad9 ""
   "figures/complex_eigenvalue_ensemble_trajectories.png" 1797484466.79126 112367 33e9cbd4b88ade9fc1fdab4294e525c0 ""
@@ -183,7 +184,7 @@
   "figures/stability_ensemble_control_inputs.png" 1797475858.83538 66923 64deb8e745a64654c7f865cf751a78ec ""
   "figures/stability_ensemble_phase_portraits.png" 1797475858.75478 119962 a4e958bafb0d3acff36270a09373f4ea ""
   "figures/stability_ensemble_trajectories.png" 1797475858.67256 67062 ac8c92f7b57899fe7fb1447d1fed205d ""
-  "report.tex" 1797484552.54231 37516 9b6a177657d8d623c8ca62216e4b7677 ""
+  "report.tex" 1797495395.99403 38463 1128c0f99a3ca9c2c0f1b025aa1bffaa ""
   (generated)
   "build/report.aux"
   "build/report.log"

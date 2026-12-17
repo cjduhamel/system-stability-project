@@ -31,12 +31,7 @@
 
 \begin{document}
 
-\createtitle{Numerical Integration and Kalman Filtering for Simulated UAV Attitude Control}{C.J. DuHamel}
-
-\section{Introduction}
-
-\section{Background}
-\subsection{PID Controllers}
+\createtitle{Numerical and System Stability for Simulated UAV Attitude Control}{C.J. DuHamel}
 
 \section{Part 1: Building the Simulation}
 
@@ -143,9 +138,9 @@ For our zero roll command, this gives $\theta_{ss}=0$. The integral term supplie
 Equations \ref{eq:ss-pd} and \ref{eq:ss-pid} give us the steady-state values for PD and PID control, respectively, which we can compare against the numerical simulations. With Gaussian disturbances, individual trajectories continue to fluctuate. For a stable linear closed loop, the long-time mean values follow the same equilibrium equations with $d_0$ replaced by the disturbance mean. The PD example uses a constant disturbance of $0.01$ N m, while the PID example uses zero-mean Gaussian disturbances with a standard deviation of $0.01$ N m, so the examples use different disturbance means.
 
 
-\subsection{Numerical Results}
+\section{Numerical Results}
 
-\subsubsection{Open-Loop Trajectories}
+\subsection{Open-Loop Trajectories}
 
 \begin{figure}[H]
     \centering
@@ -685,11 +680,6 @@ Figure \ref{fig:complex-mode-step-size} compares $h=0.1$, where both methods are
 \end{figure}
 
 From these figures, we can see a clear relationship between system stability and numerical stability. Again, it is important to note the difference between system instability and apparent system instability due to numerical instability. In the first case, the continuous system is actually unstable, and as it evolves in time continuously, one or more of its modes grow exponentially. In the second case, the continuous system is actually stable, but the numerical method used to simulate it is unstable, and as it evolves in time discretely, one or more of its modes grow exponentially. The important relationship that we have established is that numerical instability can cause a stable system to appear unstable, and the required time step size for various integration methods is determined by properties of the system itself, such as the eigenvalues of the closed-loop system matrix. These properties are the same properties that determine the stability of the system itself, so numerical stability is closely related to system stability, but they are not the same thing.
-
-
-\section{Discrete Kalman Filtering}
-
-Kalman filtering is a recursive state estimation algorithm that uses a series of measurements observed over time. These measurements contain varying amounts of noise and other inaccuracies, and the Kalman filter uses a mathematical model of the system to estimate the true state of the system from these noisy measurements.
 
 
 \end{document}
